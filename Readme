@@ -8,16 +8,21 @@ Um painel de controle interativo e visualmente imersivo, desenvolvido em Front-e
 
 ## ✨ Novidades e Diferenciais (Última Atualização)
 
+*   **🕳️ Novo Método #1 em Combos (`1. Fundo de poço` — 8 Cartas):** Adicionado como o primeiro item da categoria **Combos**, com os demais combos renumerados de **2** a **41**. Organiza 8 cartas em 4 pares combinatórios direcionados às perguntas:
+    *   **1ª Pergunta** (*"qual padrão que hoje atrapalha minha vida de dar certo?"*): `[1] + [2]`
+    *   **2ª Pergunta** (*"o que eu ganho com esse padrão mostrado anteriormente?"*): `[3] + [4]`
+    *   **3ª Pergunta** (*"onde isso me leva na vida?"*): `[5] + [6]`
+    *   **4ª Pergunta** (*"como eu faço para me livrar desse padrão?"*): `[7] + [8]`
 *   **🃏 Baralho Cigano Expandido (44 Cartas):** Mantém as 36 cartas clássicas e adiciona os dois blocos extras de `37–40` isolados por colchetes no formato `[ nome-da-carta (numero) ]`:
     *   **Bloco 1:** `[ Tempo (37) ]`, `[ Riacho (38) ]`, `[ Tesouro (39) ]`, `[ Fogueira (40) ]`
     *   **Bloco 2:** `[ Gaiola (37) ]`, `[ Pérola (38) ]`, `[ Vela (39) ]`, `[ Espelho (40) ]`
     *   *Nota de uso:* Como os dois blocos pertencem a decks diferentes com numeração repetida (`37` a `40`), a seleção consciente evita o uso em duplicidade na mesma tiragem, enquanto os nomes distintos ajudam a desambiguar cada carta no prompt.
-*   **🎨 Nova Identidade Visual:** Paleta imersiva focada em tons de roxo profundo (`#4a0f8d`), contrastes em rosa e amarelo neon para feedback ágil, e tipografia manuscrita (Caveat).
-*   **🎯 Injeção de Tema (Contexto NLP):** O painel possui um seletor de "Tema" (*Geral*, *Amor*, *Trabalho*, *Espiritualidade*) que injeta uma diretriz direta no prompt para orientar a busca nas fontes correspondentes.
+*   **🎨 Identidade Visual Atualizada:** Paleta com fundo roxo profundo (`#4a0f8d`), detalhes em rosa e amarelo neon para feedback visual ágil, e tipografia manuscrita (*Caveat*).
+*   **🎯 Injeção de Tema (Contexto NLP):** Seletor de tema (*Geral*, *Amor*, *Trabalho*, *Espiritualidade*) que injeta uma diretriz explícita no prompt para orientar a busca nas fontes correspondentes.
 *   **⚙️ Modificadores Inteligentes:**
     *   *Checkboxes* para **"Carta Invertida"** e **"Fundo de Deck"** escritos textualmente para reforçar o peso semântico na leitura da IA.
     *   *Bypass inteligente:* Se a tiragem estiver cheia, marcar "Fundo de Deck" cria uma posição extra dinamicamente. As caixas se desmarcam automaticamente após o clique.
-*   **🌍 Métodos Universais (Desacoplados):** Todos os métodos de tiragem são livres e podem ser usados com qualquer oráculo, divididos em **6 categorias** com **40 métodos** mapeados.
+*   **🌍 Métodos Universais (Desacoplados):** Todos os métodos de tiragem são livres e podem ser usados com qualquer oráculo, divididos em **6 categorias**.
 *   **🚀 Botão "Start" Nativo:** Atalho direto para abrir o Google NotebookLM em uma nova aba.
 
 ---
@@ -33,15 +38,15 @@ O sistema conta com 5 baralhos pré-configurados e categorizados:
 
 ---
 
-## 🗂️ Categorias de Leitura (40 Métodos)
+## 🗂️ Categorias de Leitura
 
 Os métodos estão organizados em 6 categorias de acesso rápido:
 1.  **Sequencia Intuitiva:** Leitura livre com limite customizável (de 1 a 15 cartas).
 2.  **Simples:** Respostas diretas e tiragens curtas (*Sim/Não*, *Situação e desafio*, *Passado, Presente e Futuro*, *Método do Novo Amor*, *C.I.R*, *Situação / Desafio / Resolução*).
-3.  **Objetivas:** Leituras direcionadas de 5 a 7 cartas, incluindo *5 lâminas*, *7 lâminas*, *Templo de Afrodite* e *Cartas da Afetividade*.
+3.  **Objetivas:** Leituras direcionadas (*5 lâminas*, *7 lâminas*, *Templo de Afrodite*, *Cartas da Afetividade*).
 4.  **Mesas Complexas:** Estruturas extensas, como *Crux Celta*, *Mesa Real*, *Leitura Geral* e *Análise do Tempo*.
 5.  **Avançadas:** Aprofundamentos como *Previsões*, *Peladan*, *Interpretação de Sonhos*, *Conselho espiritual*, *Mensal*, *Semanal 1*, *Semanal 2*, *Relacionamento* e *Mandala astrológica*.
-6.  **Combos:** Os 40 métodos temáticos mapeados (de *1. Rastreando Dores* a *40. Método da Mentira*).
+6.  **Combos:** 41 métodos temáticos mapeados, iniciando com *1. Fundo de poço* e seguindo de *2. Rastreando Dores* até *41. Método da Mentira*.
 
 ---
 
@@ -67,7 +72,7 @@ Desenvolvido em *Vanilla JS* (HTML/CSS/JS puros) centralizado em um único arqui
 Edite os arrays dentro do objeto `estruturaBaralhos` no script do `index.html`. Para o Baralho Cigano, as cartas extras seguem no array `direto` no padrão `[ Nome (Número) ]`.
 
 ### Adicionando Novos Métodos
-Localize o objeto `metodosPorCategoria` no código-fonte e adicione a chave no grupo desejado usando `gPos(quantidade)` para gerar as posições.
+Localize o objeto `metodosPorCategoria` no código-fonte e adicione a chave no grupo desejado usando `gPos(quantidade)` ou um array de posições personalizadas.
 
 ---
 
