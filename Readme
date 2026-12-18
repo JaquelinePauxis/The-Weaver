@@ -2,80 +2,69 @@
 
 Um painel de controle interativo e visualmente imersivo, desenvolvido em Front-end (HTML, CSS, JS) para acelerar a estruturação de prompts oraculares em IAs baseadas em RAG, com foco especial no **Google NotebookLM**.
 
-**A Tecelã** funciona como um teclado virtual avançado. Em vez de digitar cartas manualmente ou depender da IA para adivinhar contextos, o usuário define a dinâmica do jogo através de cliques. O sistema gera um texto perfeitamente estruturado e semanticamente forte, blindando o modelo de linguagem contra alucinações e garantindo consultas estritas aos documentos de referência.
+**A Tecelã** funciona como um teclado virtual avançado. Em vez de digitar cartas manualmente ou depender da IA para adivinhar contextos, o utilizador define a dinâmica do jogo através de cliques. O sistema gera um texto perfeitamente estruturado e semanticamente forte, blindando o modelo de linguagem contra alucinações e garantindo consultas estritas aos documentos de referência.
 
 ---
 
 ## ✨ Novidades e Diferenciais (Última Atualização)
 
-*   **🕳️ Novo Método #1 em Combos (`1. Fundo de poço` — 8 Cartas):** Adicionado como o primeiro item da categoria **Combos**, com os demais combos renumerados de **2** a **41**. Organiza 8 cartas em 4 pares combinatórios direcionados às perguntas:
-    *   **1ª Pergunta** (*"qual padrão que hoje atrapalha minha vida de dar certo?"*): `[1] + [2]`
-    *   **2ª Pergunta** (*"o que eu ganho com esse padrão mostrado anteriormente?"*): `[3] + [4]`
-    *   **3ª Pergunta** (*"onde isso me leva na vida?"*): `[5] + [6]`
-    *   **4ª Pergunta** (*"como eu faço para me livrar desse padrão?"*): `[7] + [8]`
-*   **🃏 Baralho Cigano Expandido (44 Cartas):** Mantém as 36 cartas clássicas e adiciona os dois blocos extras de `37–40` isolados por colchetes no formato `[ nome-da-carta (numero) ]`:
+*   **🗓️ Novo Método em Combos (`Leitura de períodos` — 17 base + 3 margem = 20 posições):** Pensado para leituras mensais ou anuais, mapeia as 14 áreas temáticas, os extras 1–3 e uma margem de 3 posições adicionais (`Margem / Extra 4` a `6`) para flexibilidade durante a consulta[cite: 12, 13, 14, 15].
+*   **📈 Sequência Intuitiva até 60 Cartas:** O limite da leitura livre subiu de 15 para **60 cartas** (respeitando sempre a quantidade física de cartas de cada baralho em tiragens longas sem repetição).
+*   **🕳️ Método #1 em Combos (`1. Fundo de poço` — 8 Cartas):** Mantém a estrutura em 4 pares combinatórios (`[1]+[2]`, `[3]+[4]`, `[5]+[6]`, `[7]+[8]`), com os restantes combos numerados até **41**.
+*   **🃏 Baralho Cigano Expandido (44 Cartas):** Mantém as 36 cartas clássicas e adiciona os dois blocos extras de `37–40` isolados por colchetes no formato `[ nome-da-carta (numero) ]`[cite: 2]:
     *   **Bloco 1:** `[ Tempo (37) ]`, `[ Riacho (38) ]`, `[ Tesouro (39) ]`, `[ Fogueira (40) ]`
     *   **Bloco 2:** `[ Gaiola (37) ]`, `[ Pérola (38) ]`, `[ Vela (39) ]`, `[ Espelho (40) ]`
-    *   *Nota de uso:* Como os dois blocos pertencem a decks diferentes com numeração repetida (`37` a `40`), a seleção consciente evita o uso em duplicidade na mesma tiragem, enquanto os nomes distintos ajudam a desambiguar cada carta no prompt.
-*   **🎨 Identidade Visual Atualizada:** Paleta com fundo roxo profundo (`#4a0f8d`), detalhes em rosa e amarelo neon para feedback visual ágil, e tipografia manuscrita (*Caveat*).
+*   **🎨 Identidade Visual Atualizada:** Paleta com fundo roxo profundo (`#4a0f8d`), contrastes em rosa e amarelo neon para feedback visual ágil e tipografia manuscrita (*Caveat*).
 *   **🎯 Injeção de Tema (Contexto NLP):** Seletor de tema (*Geral*, *Amor*, *Trabalho*, *Espiritualidade*) que injeta uma diretriz explícita no prompt para orientar a busca nas fontes correspondentes.
-*   **⚙️ Modificadores Inteligentes:**
-    *   *Checkboxes* para **"Carta Invertida"** e **"Fundo de Deck"** escritos textualmente para reforçar o peso semântico na leitura da IA.
-    *   *Bypass inteligente:* Se a tiragem estiver cheia, marcar "Fundo de Deck" cria uma posição extra dinamicamente. As caixas se desmarcam automaticamente após o clique.
-*   **🌍 Métodos Universais (Desacoplados):** Todos os métodos de tiragem são livres e podem ser usados com qualquer oráculo, divididos em **6 categorias**.
-*   **🚀 Botão "Start" Nativo:** Atalho direto para abrir o Google NotebookLM em uma nova aba.
+*   **⚙️ Modificadores Inteligentes:** *Checkboxes* para **Carta Invertida** e **Fundo de Deck** escritos textualmente para reforçar o peso semântico na leitura da IA, com *bypass* automático para posição extra quando a tiragem já está cheia e reposição automática após o clique.
+*   **🌍 Métodos Universais (Desacoplados):** Todos os métodos podem ser usados em qualquer oráculo, divididos em **6 categorias**.
+*   **🚀 Botão "Start" Nativo:** Atalho direto para abrir o Google NotebookLM num novo separador.
 
 ---
 
 ## 🔮 Oráculos Integrados
 
-O sistema conta com 5 baralhos pré-configurados e categorizados:
-1.  **Baralho Cigano (Lenormand):** 44 cartas no teclado (36 clássicas + 8 cartas extras isoladas nos blocos `37–40`).
-2.  **Tarot:** Arcanos Maiores e Menores divididos em abas por Naipes.
-3.  **Maria Padilha:** Estrutura completa de 37 cartas enumeradas.
-4.  **Chronos (Oráculo do Tempo):** Abas temporais avançadas (Dias, Meses, Semanas e contagem de Naipes).
-5.  **Sibila Italiana:** Baralho completo com 52 lâminas catalogadas.
+*   **Baralho Cigano (Lenormand):** 44 cartas no teclado (36 clássicas + 8 cartas extras isoladas nos blocos `37–40`)[cite: 2].
+*   **Tarot:** Arcanos Maiores e Menores divididos em abas por Naipes.
+*   **Maria Padilha:** Estrutura completa de 37 cartas enumeradas.
+*   **Chronos (Oráculo do Tempo):** Abas temporais avançadas (Dias, Meses, Semanas e contagem de Naipes).
+*   **Sibila Italiana:** Baralho completo com 52 lâminas catalogadas.
 
 ---
 
 ## 🗂️ Categorias de Leitura
 
-Os métodos estão organizados em 6 categorias de acesso rápido:
-1.  **Sequencia Intuitiva:** Leitura livre com limite customizável (de 1 a 15 cartas).
+1.  **Sequencia Intuitiva:** Leitura livre com limite customizável (de 1 a 60 cartas).
 2.  **Simples:** Respostas diretas e tiragens curtas (*Sim/Não*, *Situação e desafio*, *Passado, Presente e Futuro*, *Método do Novo Amor*, *C.I.R*, *Situação / Desafio / Resolução*).
-3.  **Objetivas:** Leituras direcionadas (*5 lâminas*, *7 lâminas*, *Templo de Afrodite*, *Cartas da Afetividade*).
-4.  **Mesas Complexas:** Estruturas extensas, como *Crux Celta*, *Mesa Real*, *Leitura Geral* e *Análise do Tempo*.
-5.  **Avançadas:** Aprofundamentos como *Previsões*, *Peladan*, *Interpretação de Sonhos*, *Conselho espiritual*, *Mensal*, *Semanal 1*, *Semanal 2*, *Relacionamento* e *Mandala astrológica*.
-6.  **Combos:** 41 métodos temáticos mapeados, iniciando com *1. Fundo de poço* e seguindo de *2. Rastreando Dores* até *41. Método da Mentira*.
+3.  **Objetivas:** Leituras direcionadas (*5 lâminas*, *7 lâminas*, *Templo de Afrodite*, *Cartas da Afetividade*)[cite: 2].
+4.  **Mesas Complexas:** Estruturas extensas (*Crux Celta*, *Mesa Real*, *Leitura Geral*, *Análise do Tempo*)[cite: 2].
+5.  **Avançadas:** Aprofundamentos (*Previsões*, *Peladan*, *Interpretação de Sonhos*, *Conselho espiritual*, *Mensal*, *Semanal 1*, *Semanal 2*, *Relacionamento*, *Mandala astrológica*)[cite: 2].
+6.  **Combos:** Inclui *1. Fundo de poço*, *Leitura de períodos* (17 base + 3 margem) e os 40 combos renumerados de *2. Rastreando Dores* até *41. Método da Mentira*[cite: 2, 12, 13].
 
 ---
 
 ## 🚀 Como Utilizar (O Fluxo da Tecelã)
 
-Não requer instalação. Basta abrir o arquivo `index.html` em qualquer navegador moderno.
-
-1.  **A Pergunta:** Digite a questão exata do consulente.
-2.  **O Tema:** Selecione o contexto (*Geral*, *Amor*, *Trabalho*, *Espiritualidade*) para guiar a busca da IA.
-3.  **O Baralho:** Escolha a aba do oráculo desejado (e a subcategoria, quando houver).
-4.  **A Estrutura:** Selecione a *Categoria* e, em seguida, o *Método*.
-5.  **Modificadores (Opcional):** Marque **"Carta Invertida"** ou **"Fundo de Deck"** *antes* de clicar na carta.
-6.  **A Extração:** Clique nos botões das cartas para montar a sequência e atualizar o prompt ao lado.
-7.  **A Leitura:** Clique em **"Start"** para abrir o NotebookLM, use **"Copiar para o NotebookLM"** e cole no chat.
+1.  **A Pergunta:** Introduz a questão exata do consulente.
+2.  **O Tema:** Seleciona o contexto (*Geral*, *Amor*, *Trabalho*, *Espiritualidade*) para orientar a busca da IA.
+3.  **O Baralho:** Escolhe a aba do oráculo (e a subcategoria, quando existir).
+4.  **A Estrutura:** Seleciona a *Categoria* e, em seguida, o *Método*.
+5.  **Modificadores (Opcional):** Marca **Carta Invertida** ou **Fundo de Deck** *antes* de clicar na carta.
+6.  **A Extração:** Clica nos botões das cartas para preencher o rastreador e atualizar o prompt em tempo real.
+7.  **A Leitura:** Clica em **Start** para abrir o NotebookLM, usa **Copiar para o NotebookLM** e cola no chat.
 
 ---
 
 ## 💻 Estrutura Técnica e Customização
 
-Desenvolvido em *Vanilla JS* (HTML/CSS/JS puros) centralizado em um único arquivo, sem dependência de backend.
+Desenvolvido em *Vanilla JS* (HTML/CSS/JS puros) num único ficheiro (`index.html`), sem dependência de backend.
 
-### Adicionando ou Ajustando Cartas
-Edite os arrays dentro do objeto `estruturaBaralhos` no script do `index.html`. Para o Baralho Cigano, as cartas extras seguem no array `direto` no padrão `[ Nome (Número) ]`.
-
-### Adicionando Novos Métodos
-Localize o objeto `metodosPorCategoria` no código-fonte e adicione a chave no grupo desejado usando `gPos(quantidade)` ou um array de posições personalizadas.
+*   **Cartas:** Ajusta os arrays em `estruturaBaralhos`.
+*   **Métodos e posições:** Edita `metodosPorCategoria` usando `gPos(quantidade)` ou arrays de posições nomeadas.
 
 ---
 
 ## ⚠️ Requisitos
+
 *   Navegador Web moderno (Chrome, Edge, Safari, Firefox).
-*   Acesso à internet necessário apenas para abrir o Google NotebookLM via botão *Start* e carregar a fonte *Caveat* do Google Fonts.
+*   Ligação à internet necessária apenas para abrir o Google NotebookLM e carregar a fonte *Caveat*.
