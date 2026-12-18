@@ -323,7 +323,7 @@
                 
                 <div class="form-group" id="container-qtd-cartas" style="max-width: 120px; display: none;">
                     <label for="id-qtd-cartas">Qtd. Cartas</label>
-                    <input type="number" id="id-qtd-cartas" min="1" max="15" value="3" onchange="configurarSequencial()">
+                    <input type="number" id="id-qtd-cartas" min="1" max="60" value="3" onchange="configurarSequencial()">
                 </div>
             </div>
 
@@ -433,7 +433,7 @@
 
         const metodosPorCategoria = {
             "sequencia": {
-                "sequencial": { nome: "Leitura livre (3 a 15 cartas)", posicoes: [] }
+                "sequencial": { nome: "Leitura livre (1 a 60 cartas)", posicoes: [] }
             },
             "simples": {
                 "sim_nao": { nome: "Sim/Não (CARTA ÚNICA)", posicoes: gPos(1) },
@@ -478,6 +478,31 @@
                         "3ª Pergunta (Onde isso me leva na vida?) - Carta 6",
                         "4ª Pergunta (Como me livrar desse padrão?) - Carta 7",
                         "4ª Pergunta (Como me livrar desse padrão?) - Carta 8"
+                    ]
+                },
+                "c_periodos": {
+                    nome: "Leitura de períodos (17 base + 3 margem = 20 cartas)",
+                    posicoes: [
+                        "1. Energia geral (+ extra 1)",
+                        "2. Energia da manifestação (+ extra 2)",
+                        "3. Pensamento",
+                        "4. Comunicação",
+                        "5. Dinheiro",
+                        "6. Lar",
+                        "7. Relacionamento 1",
+                        "8. Trabalho",
+                        "9. Relacionamento 2",
+                        "10. Alma",
+                        "11. Projetos",
+                        "12. Amizades",
+                        "13. Conselho e carma/karma (+ extra 3)",
+                        "14. Saúde",
+                        "15. Extra 1",
+                        "16. Extra 2",
+                        "17. Extra 3",
+                        "18. Margem / Extra 4",
+                        "19. Margem / Extra 5",
+                        "20. Margem / Extra 6"
                     ]
                 },
                 "c2": { nome: "2. Rastreando Dores (7 cartas)", posicoes: gPos(7) },
@@ -592,7 +617,7 @@
             const qtdInput = document.getElementById('id-qtd-cartas');
             let val = parseInt(qtdInput.value) || 3;
             if (val < 1) val = 1;
-            if (val > 15) val = 15;
+            if (val > 60) val = 60;
             qtdInput.value = val;
 
             listaPosicoesAtuais = gPos(val);
